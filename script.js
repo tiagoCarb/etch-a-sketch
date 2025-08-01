@@ -11,6 +11,7 @@ function removeAllSquares() {
 function changeGrid (size) {
    for (let i = 0; i < size * size; i++) {
    let square = document.createElement("div");
+   square.addEventListener("mouseover", rainbow)
    let squareSize = 500/size;
    square.style.height = `${squareSize}px`;
    square.style.width = `${squareSize}px`;
@@ -20,7 +21,6 @@ function changeGrid (size) {
 }
 
 const DEFAULT_SIZE = changeGrid(size)
-const hoverDefault = hover();
 
 function squareSize() {
    let sign = prompt("Enter the number of squares per side");
@@ -36,15 +36,15 @@ function squareSize() {
       size = +sign;
       removeAllSquares();
       changeGrid(size);
-      hover();
 }
 
 const sizeBtn = document.querySelector(".sizeBtn")
 sizeBtn.addEventListener("click", squareSize)
 
-function hover() {
-   const square = document.querySelectorAll(".square")
-   square.forEach(function(square) {
-   square.addEventListener("mouseover", () => square.style.backgroundColor = 'black')
- })
+
+function rainbow(e) {
+   const r = Math.floor(Math.random() * 256);
+   const g = Math.floor(Math.random() * 256);
+   const b = Math.floor(Math.random() * 256);
+   e.target.style.backgroundColor = `rgb(${r}, ${g}, ${b})`
 }

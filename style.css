@@ -1,8 +1,16 @@
-.square {
- 
+body {
+ display: flex;
+ align-items: center;
+ flex-direction: column;
+ gap: 15px;
+}
+
+.header {
+    margin: 0;
 }
 
 #container {
+    border: solid, 2px, gray;
     display: flex;
     flex-wrap: wrap;
     width: 500px;
